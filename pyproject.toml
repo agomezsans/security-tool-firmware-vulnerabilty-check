@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "firmware-vulnerability-checker"
+version = "1.0.0"
+description = "Network Firmware Vulnerability Checker - Scan, detect, and report firmware vulnerabilities across network devices"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+dependencies = [
+    "paramiko>=3.4.0",
+    "netmiko>=4.3.0",
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.2",
+    "sqlalchemy>=2.0.25",
+    "dash>=2.18.0",
+    "dash-bootstrap-components>=1.6.0",
+    "plotly>=5.24.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "apscheduler>=3.10.4",
+    "rich>=13.7.0",
+    "pywebview>=5.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "mypy>=1.8.0",
+    "ruff>=0.2.0",
+]
+
+[project.scripts]
+fvc = "src.main:main"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
